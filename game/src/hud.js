@@ -149,7 +149,7 @@ export class Hud {
     ctx.stroke();
     for (const e of state.entries) {
       const x = e.car.x * sc + ox, y = e.car.y * sc + oy;
-      ctx.fillStyle = e.isPlayer ? '#ffd166' : '#fff';
+      ctx.fillStyle = e.isPlayer ? '#ffd166' : '#ff5964';
       ctx.beginPath();
       ctx.arc(x, y, e.isPlayer ? 5 : 3.5, 0, Math.PI * 2);
       ctx.fill();

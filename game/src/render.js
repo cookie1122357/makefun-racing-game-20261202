@@ -146,7 +146,8 @@ export class Renderer {
       }
     }
 
-    // Start / finish line: checkered band across the road.    const start = track.pointAt(0);
+    // Start / finish line: checkered band across the road.
+    const start = track.pointAt(0);
     const sAng = start.ang;
     const snx = Math.cos(sAng + Math.PI / 2), sny = Math.sin(sAng + Math.PI / 2);
     const cell = 1.1 * PX_PER_M * cam.zoom;
@@ -231,11 +232,17 @@ export class Renderer {
     }
 
     // Cars (rivals first, player last so the player draws on top).
+    // drawCar works in world metres * PX_PER_M, so set the camera transform
+    // (world -> screen) instead of drawing in raw screen pixels.
+    ctx.save();
+    ctx.translate(W / 2 - cam.x * PX_PER_M * cam.zoom, H / 2 - cam.y * PX_PER_M * cam.zoom);
+    ctx.scale(cam.zoom, cam.zoom);
     for (const e of state.entries) {
       if (e.isPlayer) continue;
       drawCar(ctx, e.car, e.def, {});
     }
     const player = state.entries.find((e) => e.isPlayer);
     if (player) drawCar(ctx, player.car, player.def, { player: true });
+    ctx.restore();
   }
 }

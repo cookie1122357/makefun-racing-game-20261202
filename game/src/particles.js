@@ -114,13 +114,15 @@ export class Particles {
       const a = Math.max(0, 0.28 * (1 - s.age / s.life));
       ctx.fillStyle = `rgba(210,210,215,${a})`;
       ctx.beginPath();
-      ctx.arc((s.x - cam.x) * cam.zoom + cam.w / 2, (s.y - cam.y) * cam.zoom + cam.h / 2, s.r * M, 0, Math.PI * 2);
+      const [x, y] = cam.toScreen(s.x, s.y);
+      ctx.arc(x, y, s.r * M, 0, Math.PI * 2);
       ctx.fill();
     }
     for (const s of this.sparks) {
       const a = Math.max(0, 1 - s.age / s.life);
       ctx.fillStyle = `rgba(255,190,60,${a})`;
-      ctx.fillRect((s.x - cam.x) * cam.zoom + cam.w / 2 - 1.5, (s.y - cam.y) * cam.zoom + cam.h / 2 - 1.5, 3, 3);
+      const [x, y] = cam.toScreen(s.x, s.y);
+      ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
     }
   }
 
